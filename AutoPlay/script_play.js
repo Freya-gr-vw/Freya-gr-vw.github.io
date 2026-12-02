@@ -7,9 +7,22 @@ var DefaultTags = "type:webm";
 var URLtags = params.get("tags");
 var URLmeta = params.get("meta");
 
-var vidSource = "https://e621.net/posts.json?tags=" + DefaultTags + "+" + URLtags + "+" + URLmeta;
+var vidSource = "https://e621.net/posts.json?tags=" + DefaultTags + "+" + URLtags + "+" + URLmeta,{
+  headers: {
+    "Authorization": "Basic" + btoa('${username}:${apiKey}'),
+    "User-Agent": "Autoplayer/1.0 by (username here)"
+  }
+};
 var VIDEOS = [];
 var counter = 0;
+
+/****************
+New API access control
+****************/
+
+const username = "username";    // add username and api key
+const apiKey = 
+  "apikey";
 
 /*****************
 UI controls ahead!
@@ -144,7 +157,14 @@ request.onload = function () {
   }
   else
   {
-    console.log('ERROR! Connection was not successful!');
+    if (request.status == 401)
+    {
+      console.log('ERROR! Authorization invalid, check that username and API key are accurate');
+    }
+    else
+    { 
+      console.log('ERROR! Connection was not successful!');
+    }
   }
   // End of If/Else statement
 }
